@@ -1,0 +1,120 @@
+{
+  "entities": {
+    "UserAccount": {
+      "title": "UserAccount",
+      "description": "User credentials and role access profile for SMART-FUNDS system",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "description": "Unique user ID" },
+        "username": { "type": "string", "description": "Login username" },
+        "fullName": { "type": "string", "description": "User's full name" },
+        "role": { "type": "string", "enum": ["admin", "monitor", "user"], "description": "Role level" },
+        "password": { "type": "string", "description": "Login password" },
+        "title": { "type": "string", "description": "Official job title or designation" },
+        "isActive": { "type": "boolean", "description": "Active status of user" },
+        "createdAt": { "type": "string", "description": "Creation timestamp" },
+        "lastLogin": { "type": "string", "description": "Last login timestamp" },
+        "schoolName": { "type": "string", "description": "Assigned school name" },
+        "schoolId": { "type": "string", "description": "Unique DepEd school ID" },
+        "district": { "type": "string", "description": "School district" },
+        "region": { "type": "string", "description": "Region" },
+        "division": { "type": "string", "description": "Schools Division" },
+        "disbursingOfficer": { "type": "string", "description": "Report Prepared By signatory" },
+        "disbursingOfficerTitle": { "type": "string", "description": "Disbursing officer position title" },
+        "schoolHead": { "type": "string", "description": "Report Certified Correct signatory" },
+        "schoolHeadTitle": { "type": "string", "description": "School head position title" }
+      },
+      "required": ["id", "username", "fullName", "role", "password", "title", "isActive"]
+    },
+    "Check": {
+      "title": "Check",
+      "description": "Disbursement check record issued against a school fund",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "description": "Check record ID" },
+        "dvNo": { "type": "string", "description": "Disbursement voucher number" },
+        "checkNo": { "type": "string", "description": "Check serial number" },
+        "checkDate": { "type": "string", "description": "Date check was issued" },
+        "fund": { "type": "string", "enum": ["MOOE", "SIIF", "SBFP", "SBFP-OPEX"], "description": "Source fund" },
+        "payee": { "type": "string", "description": "Check payee or claimant" },
+        "particulars": { "type": "string", "description": "Purpose or particulars of check" },
+        "amount": { "type": "number", "description": "Check amount in Philippine Pesos" },
+        "status": { "type": "string", "enum": ["Issued", "Cleared", "Cancelled"], "description": "Check clearing status" },
+        "clearedDate": { "type": "string", "description": "Date cleared if cleared" },
+        "remarks": { "type": "string", "description": "Optional notes or remarks" },
+        "isArchived": { "type": "boolean", "description": "Whether check is archived in quarterly report" }
+      },
+      "required": ["id", "dvNo", "checkNo", "checkDate", "fund", "payee", "particulars", "amount", "status"]
+    },
+    "Funding": {
+      "title": "Funding",
+      "description": "Notice of Cash Allocation (NCA) or fund deposit received by school",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "description": "Funding record ID" },
+        "dateReceived": { "type": "string", "description": "Date fund received" },
+        "fund": { "type": "string", "enum": ["MOOE", "SIIF", "SBFP", "SBFP-OPEX"], "description": "Fund cluster" },
+        "reference": { "type": "string", "description": "Release reference or NCA number" },
+        "amount": { "type": "number", "description": "Amount received in PHP" }
+      },
+      "required": ["id", "dateReceived", "fund", "reference", "amount"]
+    },
+    "SchoolSettings": {
+      "title": "SchoolSettings",
+      "description": "School institutional and signatory settings",
+      "type": "object",
+      "properties": {
+        "schoolName": { "type": "string" },
+        "schoolId": { "type": "string" },
+        "division": { "type": "string" },
+        "district": { "type": "string" },
+        "region": { "type": "string" },
+        "disbursingOfficer": { "type": "string" },
+        "disbursingOfficerTitle": { "type": "string" },
+        "schoolHead": { "type": "string" },
+        "schoolHeadTitle": { "type": "string" },
+        "adminPosition": { "type": "string" },
+        "logoUrl": { "type": "string" }
+      },
+      "required": ["schoolName", "schoolId", "division", "district", "region"]
+    },
+    "AccessLog": {
+      "title": "AccessLog",
+      "description": "Audit trail log of user authentication activity",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "timestamp": { "type": "string" },
+        "username": { "type": "string" },
+        "fullName": { "type": "string" },
+        "role": { "type": "string" },
+        "action": { "type": "string" },
+        "status": { "type": "string" },
+        "details": { "type": "string" }
+      },
+      "required": ["id", "timestamp", "username", "fullName", "role", "action", "status"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": "UserAccount",
+      "description": "System accounts for logging in from any device"
+    },
+    "/checks/{checkId}": {
+      "schema": "Check",
+      "description": "Disbursement checks"
+    },
+    "/fundings/{fundingId}": {
+      "schema": "Funding",
+      "description": "School fund deposits and allocations"
+    },
+    "/settings/school": {
+      "schema": "SchoolSettings",
+      "description": "Division and School institutional configurations"
+    },
+    "/accessLogs/{logId}": {
+      "schema": "AccessLog",
+      "description": "Security audit access logs"
+    }
+  }
+}

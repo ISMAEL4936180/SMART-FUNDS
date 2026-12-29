@@ -1,0 +1,8 @@
+{
+  "name": "Check Issuance & Fund Monitor",
+  "description": "DepEd Check Issuance & Fund Monitor for MOOE, SIIF, SBFP, and SBFP-OPEX with real-time balance tracking, report generation, and backup.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

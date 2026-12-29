@@ -1,0 +1,61 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Helper to validate string bounds
+    function isNonEmptyString(val, maxLen) {
+      return val is string && val.size() > 0 && val.size() <= maxLen;
+    }
+
+    // Users collection for multi-device login & credential persistence
+    match /users/{userId} {
+      allow read: if true;
+      allow create, update: if request.resource.data.username is string
+                            && request.resource.data.role in ['admin', 'monitor', 'user']
+                            && request.resource.data.fullName is string;
+      allow delete: if true;
+    }
+
+    // Checks collection
+    match /checks/{checkId} {
+      allow read: if true;
+      allow create, update: if request.resource.data.fund in ['MOOE', 'SIIF', 'SBFP', 'SBFP-OPEX']
+                            && request.resource.data.amount is number
+                            && request.resource.data.amount >= 0;
+      allow delete: if true;
+    }
+
+    // Fundings collection
+    match /fundings/{fundingId} {
+      allow read: if true;
+      allow create, update: if request.resource.data.fund in ['MOOE', 'SIIF', 'SBFP', 'SBFP-OPEX']
+                            && request.resource.data.amount is number;
+      allow delete: if true;
+    }
+
+    // Settings collection
+    match /settings/{docId} {
+      allow read: if true;
+      allow write: if true;
+    }
+
+    // Access logs collection
+    match /accessLogs/{logId} {
+      allow read: if true;
+      allow create: if request.resource.data.username is string
+                    && request.resource.data.action is string;
+      allow update, delete: if false;
+    }
+
+    // Bank reconciliation collection
+    match /bankReconciliations/{reconId} {
+      allow read: if true;
+      allow write: if true;
+    }
+
+    // Fallback default deny
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
